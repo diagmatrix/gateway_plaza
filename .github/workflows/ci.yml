@@ -3,8 +3,10 @@
 # CI for every pull request and every push to main (SPEC §7.3, US-03).
 # Each check is its own job calling a `just` recipe, so local runs and CI can't
 # drift (`just ci` runs the same recipes in order). The ruleset on main
-# requires every job below as a status check by its `name:`, so renaming a job
-# means updating the ruleset too (CONTRIBUTING.md lists them).
+# requires every job below except `Migrate database` as a status check by its
+# `name:`. Vercel's Deployment Checks require every job except `DCO` (which
+# only runs on pull requests). Renaming a job means updating both
+# (CONTRIBUTING.md and docs/deployment.md list them).
 #
 # No path filters: a required check that doesn't run blocks the merge.
 
@@ -109,3 +111,32 @@ jobs:
       # Once Playwright lands (M1), install its browsers here before the tests.
       - uses: ./.github/actions/setup
       - run: just e2e
+
+  # Production migrations (US-98 AC5, docs/deployment.md). Only on main, only
+  # once every other check has passed. Vercel builds the same commit in
+  # parallel and its Deployment Checks hold the production release until this
+  # job (and the checks above) pass, so new code never goes live before its
+  # migrations. The owner role's URL is a secret of the `database-production`
+  # GitHub environment and is never set on Vercel, so the running app can't
+  # read it.
+  # Not a required check on pull requests: it never runs there.
+  migrate:
+    name: Migrate database
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: [licences, format, lint, typecheck, test, e2e]
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    environment: database-production
+    # One migration at a time, and none cancelled by a newer push. The timeout
+    # is generous so a slow migration is not killed halfway.
+    concurrency:
+      group: migrate-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: just db-migrate
+        env:
+          DATABASE_MIGRATION_URL: ${{ secrets.DATABASE_MIGRATION_URL }}

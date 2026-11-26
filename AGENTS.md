@@ -51,7 +51,7 @@ yet" has no tool behind it yet; that's expected, not a failure. A new task gets 
 ## Repo layout
 
 ```text
-docs/        SPEC.md, BACKLOG.md, data-model.dbml
+docs/        SPEC.md, BACKLOG.md, data-model.dbml, deployment.md
 scripts/     Node scripts behind package.json
 .github/     issue and PR templates, Renovate config
 .claude/     Claude Code settings, hooks, subagents and our own skills
