@@ -115,6 +115,13 @@ runs the same thing. The ruleset on `main` requires these jobs as status checks,
 Renaming a job changes its check name, so update the ruleset in the same PR. The workflow has
 no path filters on purpose: a required check that doesn't run blocks the merge.
 
+On pushes to `main` a last job, `Migrate database`, applies the database migrations once
+every other check has passed. It isn't part of the ruleset (it never runs on pull requests),
+but Vercel waits for it, and for every check above except `DCO` (pull requests only), before
+releasing a production deployment.
+Every migration must keep working with the code that's live while it runs: see
+[docs/deployment.md](docs/deployment.md) for the pipeline and the migration rule.
+
 The licence check reads every installed dependency, dev dependencies included, from
 `pnpm licenses list`. The allowed SPDX licences are in
 [`scripts/licences/policy.mjs`](scripts/licences/policy.mjs); an `OR` expression passes if
