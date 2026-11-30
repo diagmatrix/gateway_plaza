@@ -24,8 +24,8 @@ body:
     id: spec
     attributes:
       label: Spec sections
-      description: The docs/SPEC.md sections and decisions this story implements.
-      placeholder: e.g. §3.4, decision #64
+      description: The spec sections (files in docs/spec/) and decisions (docs/decisions/) this story implements.
+      placeholder: e.g. logging-games.md, decision #64
     validations:
       required: true
   - type: input

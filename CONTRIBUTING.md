@@ -9,8 +9,11 @@ go through [SECURITY.md](SECURITY.md), never a public issue.
 
 ## Source of truth
 
-The product spec (`docs/SPEC.md`) and the backlog (`docs/BACKLOG.md`) decide what gets built.
-Each story has acceptance criteria (AC) and points at the spec sections it implements.
+The product spec and the backlog (`docs/BACKLOG.md`) decide what gets built. The spec starts at
+`docs/SPEC.md`, which lists one file per theme or feature in `docs/spec/`. Every design
+decision has its own file in `docs/decisions/`, named by its number (decision #84 is
+`0084-deployment-and-migrations.md`). Git history is the spec's changelog. Each story has
+acceptance criteria (AC) and links to the spec sections it implements.
 
 - Work on a story that has an issue. If you want to change something the spec doesn't cover,
   open an issue first.
@@ -191,7 +194,7 @@ Everything in `.claude/` is committed, except `settings.local.json` for your own
 | `agents/code-reviewer.md` | Subagent: reviews against the Definition of Done, authorization and licensing. |
 | `agents/test-writer.md` | Subagent: writes Vitest and Playwright tests. |
 | `skills/implement-story/` | Skill: read the story, plan, build, test, check and prepare the PR. |
-| `skills/spec-change/` | Skill: change SPEC.md (changelog, decisions) and BACKLOG.md together. |
+| `skills/spec-change/` | Skill: change the spec (section files, decision files) and BACKLOG.md together. |
 
 The `.env` rule lists the usual file names (`.env`, `.env.local`, `.env.*.local`,
 `.env.development`, `.env.preview`, `.env.production`, `.env.test`) rather than `.env*`, so

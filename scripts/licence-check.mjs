@@ -2,7 +2,7 @@
 
 // `just licence-check`: fails when any installed dependency (dev dependencies
 // included) has a licence that isn't compatible with AGPL-3.0-or-later, or
-// has no recognisable licence at all (SPEC §7.3). The allowed licences are in
+// has no recognisable licence at all (docs/spec/licensing.md). The allowed licences are in
 // scripts/licences/policy.mjs.
 
 import { listDependencies } from "./licences/dependencies.mjs";

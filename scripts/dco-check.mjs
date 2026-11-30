@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 // `just dco-check`: fails when a commit in the range has no DCO sign-off, a
-// `Signed-off-by: Name <email>` trailer (SPEC §7.3, CONTRIBUTING.md), merge
+// `Signed-off-by: Name <email>` trailer (docs/spec/licensing.md, CONTRIBUTING.md), merge
 // commits included. CI passes the pull request's base and head commits;
 // locally the range defaults to origin/main..HEAD.
 //
