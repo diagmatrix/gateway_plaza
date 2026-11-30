@@ -9,16 +9,21 @@ game logger and stats tracker, licensed under AGPL-3.0-or-later. People should r
 - [`docs/SPEC.md`](docs/SPEC.md) decides what the product does and how it's built.
   [`docs/BACKLOG.md`](docs/BACKLOG.md) splits it into stories with acceptance criteria and
   the Definition of Done. Where the two differ, the spec wins.
-- Before working on a story, read it and the spec sections it references (`§`).
+- The spec is split up: `docs/SPEC.md` lists one file per theme or feature in `docs/spec/`,
+  and every design decision has its own file in `docs/decisions/`, named by its number
+  (decision #84 is `0084-….md`). Decision numbers never change. Cite a section by linking its
+  file (and heading), a decision by its number. Git history is the spec's changelog.
+- Before working on a story, read it, the spec sections it links to and the decisions
+  listed at the top of those sections.
 - **If a change would contradict the spec, don't make it.** Stop and flag the conflict (in your
   reply, the issue or the PR) and wait for a decision. The spec is updated first, in the same
   PR, once it's agreed.
 
-## Stack (SPEC §7)
+## Stack ([tech stack](docs/spec/tech-stack.md))
 
 Next.js (App Router) + TypeScript on Vercel. Postgres on Neon with Drizzle ORM and
 drizzle-kit. Better Auth (Google + magic link), Resend for email. Tailwind CSS v4 tokens +
-Base UI headless primitives for the Ravnica design system (§7.2), components in
+Base UI headless primitives for the Ravnica design system ([Design system](docs/spec/design-system.md)), components in
 `components/ui`. Recharts, Zod (one schema shared by form and server action), Cloudflare
 Turnstile + Upstash rate limiting, Vercel Cron. Vitest for logic, Playwright for key flows.
 Node 26 and pnpm (pinned in `package.json`, run through Corepack).
@@ -51,7 +56,9 @@ yet" has no tool behind it yet; that's expected, not a failure. A new task gets 
 ## Repo layout
 
 ```text
-docs/        SPEC.md, BACKLOG.md, data-model.dbml, deployment.md
+docs/        SPEC.md (the spec's index), BACKLOG.md, data-model.dbml, deployment.md
+  spec/        one file per theme or feature of the spec
+  decisions/   one file per design decision, named by number (0084-….md)
 scripts/     Node scripts behind package.json
 .github/     issue and PR templates, Renovate config
 .claude/     Claude Code settings, hooks, subagents and our own skills
@@ -79,11 +86,11 @@ in the Foundation milestone. Follow the paths the spec gives when you create the
 - **Fan Content Policy**: Magic content is WotC's and Scryfall data is under Scryfall's terms.
   No WotC fonts (such as Beleren), no guild symbols or colours, no re-hosted card images
   (link Scryfall's), and nothing that makes the app commercial.
-- **No secrets in the repo.** They live in environment variables (§7). `.env*` is git-ignored;
+- **No secrets in the repo.** They live in environment variables ([Tech stack](docs/spec/tech-stack.md)). `.env*` is git-ignored;
   only `.env.example`, with names and no values, is tracked. Don't read or print `.env` files.
 - **No Scryfall calls during user requests.** The app reads card data only from local tables,
-  filled by the sync jobs from bulk files (§7.1). Mana symbols are served from our own
-  files (§7.2.1).
+  filled by the sync jobs from bulk files ([Card sync](docs/spec/card-sync.md)). Mana symbols are served from our own
+  files ([Mana and set symbols](docs/spec/design-system.md#mana-and-set-symbols)).
 
 ## Skills
 
@@ -94,7 +101,7 @@ Ours, committed in `.claude/skills/`:
 
 - **implement-story**: whenever you implement or work on a story from the backlog.
 - **spec-change**: whenever the spec changes (a decision, a resolved gap, changed
-  acceptance criteria), so SPEC.md and BACKLOG.md change together.
+  acceptance criteria), so the spec and BACKLOG.md change together.
 
 Third-party, pinned in `skills-lock.json` and installed by `just setup`:
 
@@ -110,7 +117,7 @@ Third-party, pinned in `skills-lock.json` and installed by `just setup`:
   fetching.
 - **vercel-composition-patterns**: designing component APIs and structure, such as the
   design system in `components/ui`.
-- **web-design-guidelines**: reviewing UI for accessibility and interface quality (SPEC §9).
+- **web-design-guidelines**: reviewing UI for accessibility and interface quality ([Non-functional](docs/spec/non-functional.md)).
 - **next-dev-loop**: checking a change in the running dev server, not just that it builds.
 - **playwright-cli**: driving a browser, and writing or debugging Playwright tests.
 

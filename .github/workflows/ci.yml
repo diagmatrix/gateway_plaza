@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
 #
-# CI for every pull request and every push to main (SPEC §7.3, US-03).
+# CI for every pull request and every push to main (docs/spec/licensing.md, US-03).
 # Each check is its own job calling a `just` recipe, so local runs and CI can't
 # drift (`just ci` runs the same recipes in order). The ruleset on main
 # requires every job below except `Migrate database` as a status check by its

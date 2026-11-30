@@ -42,7 +42,7 @@ Table users {
   Not onboarded = handle IS NULL AND deleted_at IS NULL.
   Account deletion: if nothing outside the user's own data references the row (no seats,
   no games created/logged/edited/locked, no groups founded, no claims reviewed, ...),
-  the row is hard-deleted; otherwise it becomes a Spirit (§4).
+  the row is hard-deleted; otherwise it becomes a Spirit (docs/spec/privacy.md).
   The admin plugin's remove-user, impersonate and set-password permissions are disabled
   through access control; deletion always goes through our own flow.
 
@@ -122,7 +122,7 @@ Table playgroups {
   Note: '''
   No separate founder column (decision #76).
   creator_id is NOT NULL: a group with no members is deleted in the same transaction,
-  and the creator must hand over before leaving (§3.2). That the creator is a current
+  and the creator must hand over before leaving (docs/spec/playgroups.md). That the creator is a current
   admin member is enforced by the app (no DB triggers, decision #79).
   archived_by on account deletion: handed to the longest-standing remaining admin, else
   member, by the deletion flow; SET NULL only if the group has no members left (decision #77).
@@ -196,7 +196,7 @@ Table guest_players {
 }
 
 // ─────────────────────────────────────────────────────────────
-// guest_claims — a member's request to take over a guest's seats (§3.2)
+// guest_claims — a member's request to take over a guest's seats (docs/spec/playgroups.md)
 // ─────────────────────────────────────────────────────────────
 Table guest_claims {
   id               uuid        [pk, default: `gen_random_uuid()`]
@@ -279,7 +279,7 @@ Table guest_claim_votes {
 }
 
 // ─────────────────────────────────────────────────────────────
-// notifications — in-app only (§3.8); kept forever
+// notifications — in-app only (docs/spec/notifications.md); kept forever
 // ─────────────────────────────────────────────────────────────
 Table notifications {
   id              uuid        [pk, default: `gen_random_uuid()`]
@@ -315,7 +315,7 @@ Table notifications {
 }
 
 // ─────────────────────────────────────────────────────────────
-// cards, printings — raw Scryfall data written only by the daily sync (§7.1).
+// cards, printings — raw Scryfall data written only by the daily sync (docs/spec/card-sync.md).
 // No CHECK constraints: the data is Scryfall's, stored as received.
 // ─────────────────────────────────────────────────────────────
 Table cards {                               // Oracle Cards bulk file: one row per card
@@ -327,7 +327,7 @@ Table cards {                               // Oracle Cards bulk file: one row p
   keywords            text[]      [not null]
   commander_legality  text        [not null]  // legalities.commander; raw keeps the rest
   raw                 jsonb       [not null]
-  source_hash         text        [not null]  // skip unchanged rows (§7.1)
+  source_hash         text        [not null]  // skip unchanged rows (docs/spec/card-sync.md)
   updated_at          timestamptz [not null]  // last time the sync changed the row
 
   indexes {
@@ -366,7 +366,7 @@ Table printings {                           // Default Cards bulk file: every En
 }
 
 // ─────────────────────────────────────────────────────────────
-// commanders, commander_pairs — derived from cards by our sync (§7.1).
+// commanders, commander_pairs — derived from cards by our sync (docs/spec/card-sync.md).
 // Rows are never deleted: decks and seats point at them. A card that disappears
 // from Scryfall is kept and logged for a human to review.
 // ─────────────────────────────────────────────────────────────
@@ -392,7 +392,7 @@ Table commanders {
   '''
 }
 
-Table commander_pairs {                    // every legal pair, in canonical order (§3.3)
+Table commander_pairs {                    // every legal pair, in canonical order (docs/spec/decks.md)
   first_id      uuid        [not null, ref: > commanders.oracle_id]  // ON DELETE RESTRICT
   second_id     uuid        [not null, ref: > commanders.oracle_id]  // ON DELETE RESTRICT
   pairing_type  text        [not null]
@@ -462,7 +462,7 @@ Table games {
   status             text        [not null, default: 'completed'] // 'in_progress' reserved for live mode
   played_date        date        [not null]                     // not in the future: checked in the app
   is_draw            boolean     [not null, default: false]
-  win_method         text        [null]                         // outcome method (§3.4.1)
+  win_method         text        [null]                         // outcome method (docs/spec/logging-games.md#outcome-methods)
   turn_count         smallint    [null]
   duration_minutes   smallint    [null]
   bracket            smallint    [null]
@@ -532,7 +532,7 @@ Table game_players {
   placement           smallint    [null]                                 // standard competition ranking
   eliminated_turn     smallint    [null]
   eliminated_by       uuid        [null]                                 // composite FK below
-  elimination_method  text        [null]                                 // outcome method (§3.4.1)
+  elimination_method  text        [null]                                 // outcome method (docs/spec/logging-games.md#outcome-methods)
   created_at          timestamptz [not null, default: `now()`]
   updated_at          timestamptz [not null, default: `now()`]
 

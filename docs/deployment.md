@@ -1,6 +1,6 @@
 # Deployment
 
-How Gateway Plaza gets from a pull request to production (SPEC §7, US-98). The app is hosted on
+How Gateway Plaza gets from a pull request to production ([Tech stack](spec/tech-stack.md), US-98). The app is hosted on
 Vercel, with Postgres on Neon added through the Vercel Marketplace. This file is the
 reference for the pipeline and the one-time setup; the spec decides what it has to do.
 
@@ -38,7 +38,7 @@ That's for emergencies only, and the migrations must already have run.
 Vercel's build, because:
 
 - Vercel has no build-only environment variables. Anything the build can read, the running
-  functions can read too, and §7 says the running app never receives the owner credentials.
+  functions can read too, and [Tech stack](spec/tech-stack.md) says the running app never receives the owner credentials.
   The owner URL is therefore a secret of the `database-production` **GitHub environment**
   and is never set on Vercel. (Not `production`: GitHub environment names ignore case, and
   Vercel already records its own deployments in one called `Production`.)
@@ -72,16 +72,19 @@ that deployment only, overriding the project's Preview variables. A preview neve
 the production database. The integration deletes preview branches when their deployments
 are removed (Vercel's retention, six months by default), not when the Git branch is merged.
 
-> **Open (see the US-98 thread):** which role the injected URLs use, and so how preview
-> migrations run and which role preview code runs as. To be settled before US-04 and
-> recorded in the spec.
+**Previews may run as the owner role** (decision #84). The injected URLs are most likely the
+owner role's, and they reach the preview's running code. That's accepted for previews only,
+since each one has a throwaway branch. The preview build migrates its own branch with
+`DATABASE_URL_UNPOOLED` before `next build` (wired up in US-04). Code must not depend on
+owner rights: the two-role grants are tested in CI against real Postgres (US-05), not in
+previews.
 
 Preview branches start as a copy of the production branch, data included. Keep Vercel
 Deployment Protection on for previews so only the team can open them.
 
 ## Environment variables (AC3)
 
-`.env.example` lists every variable from §7. Each environment gets its **own** value; never
+`.env.example` lists every variable from [Tech stack](spec/tech-stack.md). Each environment gets its **own** value; never
 reuse a production secret in a preview or locally.
 
 | Variable | Production (Vercel) | Preview (Vercel) | `database-production` GitHub environment | Local `.env.local` |
@@ -100,7 +103,7 @@ reuse a production secret in a preview or locally.
 Values are added only once the service exists (AC3). The ones you can generate today are
 the random secrets (`BETTER_AUTH_SECRET`, `IP_HASH_SALT`, `PSEUDONYM_SECRET`,
 `CRON_SECRET`), e.g. with `openssl rand -base64 32`. Mark every secret **Sensitive** on
-Vercel. `PSEUDONYM_SECRET` decides the Ravnica pseudonyms (§4), so changing it in production
+Vercel. `PSEUDONYM_SECRET` decides the Ravnica pseudonyms ([Privacy](spec/privacy.md)), so changing it in production
 renames every private player.
 
 ## One-time setup
@@ -121,13 +124,14 @@ Done by a maintainer with access to the accounts. Tick each item when it's done.
 - [ ] Storage → add Neon from the Marketplace and connect it to the project, with
       **Create database branch for deployment** on for **Preview** only. Leave Production
       unchecked for branching: production uses the default branch.
-- [ ] Check which role the injected connection strings use (Neon console → Roles). Record
-      it in the US-98 thread.
+- [ ] Note which role the injected preview connection strings use (Neon console → Roles).
+      The owner role is fine there (decision #84).
 - [ ] Create the **app** role on the production branch. Its grants (DML only,
       `ALTER DEFAULT PRIVILEGES`, no `UPDATE` on `guest_claim_votes`) come with the first
       migration in US-04.
 - [ ] Make sure production `DATABASE_URL` on Vercel is the **app** role's pooled URL. If the
-      integration manages that variable with the owner role, stop and raise it in the thread.
+      integration manages that variable with the owner role, don't ship US-04 until it's
+      fixed: the exception in decision #84 covers previews only.
 
 **GitHub**
 

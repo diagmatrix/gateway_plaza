@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// Which dependency licences the AGPL-3.0-or-later app can include (SPEC §7.3).
+// Which dependency licences the AGPL-3.0-or-later app can include (docs/spec/licensing.md).
 // `just licence-check` fails on anything else, including a missing or unknown
 // licence. Add a licence here only after checking it is compatible with
 // AGPL-3.0, and say why in the PR.

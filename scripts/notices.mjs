@@ -2,7 +2,7 @@
 
 // `just notices` writes THIRD_PARTY_NOTICES from the production dependency
 // tree: every package the app ships, its licence and its licence text
-// (SPEC §7.3). `just notices-check` fails when the committed file is out of
+// (docs/spec/licensing.md). `just notices-check` fails when the committed file is out of
 // date, so a dependency change must come with the regenerated file.
 //
 // Entries are per package, not per version: a routine version bump (most

@@ -9,8 +9,8 @@ Work through these steps in order. Stop and ask when a step turns up a conflict 
 
 ## 1. Read
 
-- Find the story in `docs/BACKLOG.md` (or its GitHub issue): the user story, every acceptance criterion (AC) and the spec sections it references (`§`).
-- Read those sections of `docs/SPEC.md`, the related decisions in §10, and the Definition of Done in `docs/BACKLOG.md`.
+- Find the story in `docs/BACKLOG.md` (or its GitHub issue): the user story, every acceptance criterion (AC) and the spec sections it links to (files in `docs/spec/`).
+- Read those sections, the decisions listed at the top of each section file (in `docs/decisions/`, one file per decision), and the Definition of Done in `docs/BACKLOG.md`.
 - Check what the story depends on: earlier stories it builds on, and spec gaps (`→ G…`) it links to. If a dependency isn't done, say so before starting.
 
 ## 2. Plan
