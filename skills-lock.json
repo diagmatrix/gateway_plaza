@@ -43,11 +43,11 @@
     },
     "sql-style-guide": {
       "source": "diagmatrix/sql-style-guide",
-      "ref": "1b7e97b2c0e96fe7cb1a236fac1bd2f779410d50",
-      "commit": "1b7e97b2c0e96fe7cb1a236fac1bd2f779410d50",
+      "ref": "9618e1590be9b67f4b16cf7656a690e80a386389",
+      "commit": "9618e1590be9b67f4b16cf7656a690e80a386389",
       "sourceType": "github",
-      "skillPath": "skills/sql-style-guide/SKILL.md",
-      "computedHash": "c5613020c11939f42472e4b566099436795c7b19c9ddcc693cac9a3c17f992d8"
+      "skillPath": "guide/SKILL.md",
+      "computedHash": "22e377b78e9850258355ae7d9b8630866a078c86a50787572abd7fd62d0b9e30"
     },
     "vercel-composition-patterns": {
       "source": "vercel-labs/agent-skills",
