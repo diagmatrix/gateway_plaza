@@ -30,6 +30,7 @@ These apply to every story, so they aren't repeated in each AC list:
 - Logic is covered by Vitest tests. Key flows are covered by Playwright tests as they're built, not saved up for M8.
 - Works mobile-first, can be used with the keyboard, meets WCAG AA contrast in light and dark themes, and never shows meaning by colour alone ([Non-functional](spec/non-functional.md)).
 - New source files have the SPDX header. CI (licence check, DCO, lint, typecheck, tests) is green ([Licensing](spec/licensing.md)).
+- Comments only say why, where the code can't (decision #86).
 - Timestamps are stored in UTC and shown in the viewer's timezone. Game dates are plain dates ([Non-functional](spec/non-functional.md)).
 - Wherever card art is shown as an art crop, the artist is credited ([Accounts & profile](spec/accounts-and-profile.md)).
 - Every average or rate shown to users comes with the number of games or values it's based on. Unfilled optional fields are left out (decision #43).

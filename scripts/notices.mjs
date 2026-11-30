@@ -1,16 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// `just notices` writes THIRD_PARTY_NOTICES from the production dependency
-// tree: every package the app ships, its licence and its licence text
-// (docs/spec/licensing.md). `just notices-check` fails when the committed file is out of
-// date, so a dependency change must come with the regenerated file.
-//
-// Entries are per package, not per version: a routine version bump (most
-// Renovate PRs) leaves the file as it is, and only a new or removed package,
-// or a changed licence or licence text, needs `just notices`.
-//
-// Usage: node scripts/notices.mjs [--check]
-
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
@@ -20,23 +9,7 @@ export const noticesFile = "THIRD_PARTY_NOTICES";
 
 const licenceFile = /^(licen[cs]e|copying|notice)([.\-_].*)?$/i;
 
-/**
- * @typedef {object} Notice
- * @property {string} name
- * @property {string[]} licences declared licences, one per distinct value
- * @property {string} [homepage]
- * @property {string[]} texts contents of the package's licence files
- */
-
-/**
- * Merges the installed versions of each package into one notice.
- *
- * @param {Array<import("./licences/dependencies.mjs").Dependency & { texts: string[] }>} dependencies
- *   sorted by name
- * @returns {Notice[]}
- */
 export function groupByPackage(dependencies) {
-    /** @type {Map<string, Notice>} */
     const notices = new Map();
     for (const dependency of dependencies) {
         const notice = notices.get(dependency.name) ?? {
@@ -54,10 +27,6 @@ export function groupByPackage(dependencies) {
     return [...notices.values()];
 }
 
-/**
- * @param {Notice[]} notices
- * @returns {string} the whole notices file
- */
 export function renderNotices(notices) {
     const header = [
         "THIRD-PARTY NOTICES",
@@ -87,7 +56,6 @@ export function renderNotices(notices) {
     return `${header}\n\n${entries.map((entry) => `${rule}\n\n${entry}\n`).join("\n")}`;
 }
 
-/** LF line endings, no trailing spaces, no blank lines at either end. */
 export function normaliseText(text) {
     return text
         .replace(/\r\n?/g, "\n")
@@ -97,24 +65,14 @@ export function normaliseText(text) {
         .replace(/^\n+|\n+$/g, "");
 }
 
-/**
- * Prebuilt binaries for one OS or CPU (e.g. `@rolldown/binding-linux-x64-gnu`)
- * are only installed on that platform, so listing them would make the file
- * differ between a contributor's machine and CI. They're left out; the
- * licence check still checks whichever ones are installed.
- *
- * @param {{ os?: string[], cpu?: string[] }} manifest the package's package.json
- */
 export function isPlatformSpecific(manifest) {
     return Boolean(manifest.os?.length || manifest.cpu?.length);
 }
 
-/** @param {string} directory a package's install folder */
 function readManifest(directory) {
     return JSON.parse(readFileSync(path.join(directory, "package.json"), "utf8"));
 }
 
-/** @param {string} directory a package's install folder */
 function readLicenceTexts(directory) {
     return readdirSync(directory, { withFileTypes: true })
         .filter((entry) => entry.isFile() && licenceFile.test(entry.name))

@@ -1,9 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// PreToolUse hook: refuses a `git commit` without a DCO sign-off, since CI
-// rejects those commits anyway. A commit passes with `-s`, `--signoff`, or a
-// `Signed-off-by:` line in the message. Every other command passes untouched.
-
 const input = JSON.parse(await readStdin());
 const command = input.tool_input?.command ?? "";
 

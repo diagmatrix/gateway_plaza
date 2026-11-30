@@ -1,6 +1,6 @@
 # Tech stack
 
-Part of the [Gateway Plaza spec](../SPEC.md). Decisions: [#81](../decisions/0081-database-roles.md), [#84](../decisions/0084-deployment-and-migrations.md).
+Part of the [Gateway Plaza spec](../SPEC.md). Decisions: [#81](../decisions/0081-database-roles.md), [#84](../decisions/0084-deployment-and-migrations.md), [#86](../decisions/0086-code-comments.md).
 
 | Concern | Choice |
 |---|---|

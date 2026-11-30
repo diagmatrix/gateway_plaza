@@ -16,7 +16,7 @@ Check, in this order:
 4. **Privacy**: nothing exposes data the privacy model ([Privacy](../../docs/spec/privacy.md)) hides: private profiles, pseudonyms, anonymous submissions.
 5. **Tests**: logic has Vitest tests and key flows have Playwright tests, and they test the behaviour, not the implementation.
 6. **UI**: mobile-first, keyboard usable, WCAG AA contrast in both themes, never meaning by colour alone; artist credited on art crops; averages and rates show their sample size.
-7. **Licensing and rules**: SPDX header on new source files; new dependencies have a licence compatible with AGPL-3.0; no WotC fonts, guild symbols or re-hosted card images; no secrets; no Scryfall calls during user requests.
+7. **Licensing and rules**: SPDX header on new source files; new dependencies have a licence compatible with AGPL-3.0; no WotC fonts, guild symbols or re-hosted card images; no secrets; no Scryfall calls during user requests; comments only where the code can't say why (decision #86), so flag comments that restate the code, section labels, commented-out code and JSDoc types.
 8. **Correctness**: bugs, unhandled errors, race conditions, missing edge cases.
 
 Run `just lint`, `just typecheck` and `just licence-check` if they are set up.

@@ -78,6 +78,9 @@ in the Foundation milestone. Follow the paths the spec gives when you create the
   average or rate. The PR template repeats it as a checklist.
 - **SPDX header** at the top of every new source file, in that file's comment syntax:
   `// SPDX-License-Identifier: AGPL-3.0-or-later`.
+- **Comments only where necessary** (decision #86): say why something non-obvious is done,
+  never what the code does. No header summaries, section labels, commented-out code or JSDoc
+  types. `just` recipe descriptions, `.env.example` and `data-model.dbml` keep theirs.
 - **DCO**: every commit is signed off (`git commit -s`). CI rejects commits without
   `Signed-off-by`.
 - **Dependencies** must have a licence compatible with AGPL-3.0 (MIT, BSD, ISC, Apache-2.0,

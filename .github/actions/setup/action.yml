@@ -1,9 +1,4 @@
 # SPDX-License-Identifier: AGPL-3.0-or-later
-#
-# Shared setup for every CI job: pnpm (version from package.json
-# "packageManager"), Node (from .nvmrc), just, and the dependencies from the
-# lockfile. Third-party agent skills aren't installed: no CI job runs an agent.
-# A job that does must run `just setup` instead (CONTRIBUTING.md).
 
 name: Set up the toolchain
 description: Install pnpm, Node, just and the project's dependencies

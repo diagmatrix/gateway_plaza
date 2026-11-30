@@ -1,29 +1,13 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// `just dco-check`: fails when a commit in the range has no DCO sign-off, a
-// `Signed-off-by: Name <email>` trailer (docs/spec/licensing.md, CONTRIBUTING.md), merge
-// commits included. CI passes the pull request's base and head commits;
-// locally the range defaults to origin/main..HEAD.
-//
-// Usage: node scripts/dco-check.mjs [<base> <head>]
-
 import { spawnSync } from "node:child_process";
 
 const signOff = /^.+ <[^<>\s]+@[^<>\s]+>$/;
 
-/**
- * @param {Array<{ sha: string, subject: string, signOffs: string[] }>} commits
- * @returns the commits without a well-formed sign-off
- */
 export function findUnsigned(commits) {
     return commits.filter((commit) => !commit.signOffs.some((line) => signOff.test(line.trim())));
 }
 
-/**
- * Parses `git log` output in the format `logFormat` asks for.
- *
- * @param {string} output
- */
 export function parseLog(output) {
     return output
         .split("\x1e")
@@ -39,7 +23,6 @@ export function parseLog(output) {
         });
 }
 
-// sha, subject and the Signed-off-by trailer values, separated by control characters.
 const logFormat = "%H%x1f%s%x1f%(trailers:key=Signed-off-by,valueonly,separator=%x1d)%x1e";
 
 function git(args) {
@@ -56,7 +39,6 @@ if (import.meta.main) {
             console.error(`DCO check: base commit ${base} not found. Fetch it first.`);
             process.exit(1);
         }
-        // Only the local default lands here; CI always passes both commits.
         console.log(`DCO check skipped: ${base} not found. Run \`git fetch origin main\`.`);
         process.exit(0);
     }

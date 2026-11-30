@@ -1,10 +1,5 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// PostToolUse hook: formats the file Claude just edited or wrote, through the
-// `format:files` package.json script, so edits match `just format-check`.
-// Files outside the project are left alone. If the formatter fails (for
-// example on a syntax error), its output goes back to Claude (exit 2).
-
 import { spawnSync } from "node:child_process";
 import path from "node:path";
 
