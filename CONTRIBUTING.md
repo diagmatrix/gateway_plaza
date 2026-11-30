@@ -161,6 +161,12 @@ git rebase --signoff origin/main         # every commit on the branch
 git push --force-with-lease
 ```
 
+## Comments
+
+Write a comment only when the code can't say it: why something non-obvious is done (a
+workaround, an outside constraint, a legal reason). Don't describe what the code does, label
+sections, leave commented-out code or add JSDoc types (decision #86).
+
 ## Licensing rules
 
 - New source files start with the SPDX header for the project licence:

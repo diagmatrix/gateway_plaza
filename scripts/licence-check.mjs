@@ -1,18 +1,9 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-// `just licence-check`: fails when any installed dependency (dev dependencies
-// included) has a licence that isn't compatible with AGPL-3.0-or-later, or
-// has no recognisable licence at all (docs/spec/licensing.md). The allowed licences are in
-// scripts/licences/policy.mjs.
-
 import { listDependencies } from "./licences/dependencies.mjs";
 import { allowedLicences, reviewedPackages } from "./licences/policy.mjs";
 import { isAllowedExpression } from "./licences/spdx.mjs";
 
-/**
- * @param {import("./licences/dependencies.mjs").Dependency[]} dependencies
- * @returns the dependencies the policy rejects
- */
 export function findRejected(dependencies, allowed = allowedLicences, reviewed = reviewedPackages) {
     return dependencies.filter(
         (dependency) =>
