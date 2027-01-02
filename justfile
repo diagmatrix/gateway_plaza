@@ -79,6 +79,11 @@ ci: format-check lint typecheck licence-check notices-check dco-check test e2e
 notices:
     pnpm run notices
 
+# Preview the backlog as GitHub issues (`--done US-01` closes a story, `--create` creates them)
+[group('develop')]
+backlog-issues *args:
+    pnpm run backlog:issues {{ args }}
+
 # Apply database migrations (uses DATABASE_MIGRATION_URL)
 [group('data')]
 db-migrate:
