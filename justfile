@@ -14,11 +14,12 @@ export DISABLE_TELEMETRY := "1"
 default:
     @{{ just_executable() }} --list --unsorted --justfile "{{ justfile() }}"
 
-# Install dependencies and the third-party agent skills
+# Install dependencies, the third-party agent skills and the E2E browser
 [group('setup')]
 setup:
     pnpm install
     pnpm run skills:install
+    pnpm exec playwright install chromium
 
 # Start the app's dev server
 [group('develop')]
@@ -83,6 +84,11 @@ notices:
 [group('develop')]
 backlog-issues *args:
     pnpm run backlog:issues {{ args }}
+
+# Generate a migration from the schema (`--custom --name=<name>` for hand-written SQL)
+[group('data')]
+db-generate *args:
+    pnpm run db:generate {{ args }}
 
 # Apply database migrations (uses DATABASE_MIGRATION_URL)
 [group('data')]

@@ -45,11 +45,11 @@ Then set up:
 just setup
 ```
 
-That runs `pnpm install` and installs the third-party agent skills. The install **fails on purpose** if your Node version doesn't match `engines`
+That runs `pnpm install`, installs the third-party agent skills and downloads Playwright's Chromium. The install **fails on purpose** if your Node version doesn't match `engines`
 (`engineStrict` in `pnpm-workspace.yaml`), so everyone builds with the same runtime.
 Switch Node versions and run it again.
 
-Your editor should pick up [`.editorconfig`](.editorconfig) (UTF-8, LF, 2-space indent).
+Your editor should pick up [`.editorconfig`](.editorconfig) (UTF-8, LF, 4-space indent).
 Line endings are normalised to LF by [`.gitattributes`](.gitattributes) on every OS.
 
 Never commit secrets. `.env*` files are git-ignored. Only `.env.example`, which lists the
@@ -71,10 +71,22 @@ description. The main ones:
 | `just notices` / `just notices-check` | Regenerate `THIRD_PARTY_NOTICES` / check it's up to date |
 | `just dco-check` | Fail on a commit without a sign-off (`origin/main..HEAD` by default) |
 | `just ci` | Everything CI runs, in the same order. Run it before you push. |
+| `just db-generate` | Generate a migration from the schema |
 | `just db-migrate` | Apply database migrations |
 | `just symbols-sync`, `just cards-sync` | Pull mana symbols and card data from Scryfall |
 
 Recipes pass extra arguments through, e.g. `just test --watch`.
+
+The migration tests need a real Postgres and are skipped without one (CI always runs them).
+Point `TEST_DATABASE_URL` at a **throwaway** server, never a shared one: the tests create
+databases and change its `app` role. For example, with Docker:
+
+```sh
+docker run --rm --detach --publish 5432:5432 --env POSTGRES_PASSWORD=postgres postgres:18
+```
+
+and `TEST_DATABASE_URL=postgresql://postgres:postgres@localhost:5432/postgres`, set in your
+shell: the tests don't read `.env` files.
 
 Recipes wrap the `package.json` scripts, so the commands live there and `pnpm run <script>`
 works too. CI calls the same recipes, so a check that passes locally passes in CI. When you
@@ -115,7 +127,7 @@ runs the same thing. The ruleset on `main` requires these jobs as status checks,
 | `Unit tests` | `just test` | A Vitest test fails |
 | `E2E tests` | `just e2e` | A Playwright test fails |
 
-Renaming a job changes its check name, so update the ruleset in the same PR. The workflow has
+Renaming a job changes its check name, so update the ruleset and the README badges in the same PR. The workflow has
 no path filters on purpose: a required check that doesn't run blocks the merge.
 
 On pushes to `main` a last job, `Migrate database`, applies the database migrations once

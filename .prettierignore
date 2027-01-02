@@ -1,0 +1,14 @@
+# Hand-wrapped prose and wide tables
+*.md
+
+# Generated
+pnpm-lock.yaml
+skills-lock.json
+THIRD_PARTY_NOTICES
+db/migrations/meta/
+
+# Third-party skills, installed by `just setup`
+.agents/
+
+# Keeps Renovate's own single-quote style
+.github/renovate.json5

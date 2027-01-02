@@ -1,4 +1,13 @@
 # gateway_plaza
+
+[![CI](https://github.com/diagmatrix/gateway_plaza/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/diagmatrix/gateway_plaza/actions/workflows/ci.yml?query=branch%3Amain)
+[![Licences](https://img.shields.io/github/check-runs/diagmatrix/gateway_plaza/main?nameFilter=Licences&label=Licences)](https://github.com/diagmatrix/gateway_plaza/actions/workflows/ci.yml?query=branch%3Amain)
+[![Format](https://img.shields.io/github/check-runs/diagmatrix/gateway_plaza/main?nameFilter=Format&label=Format)](https://github.com/diagmatrix/gateway_plaza/actions/workflows/ci.yml?query=branch%3Amain)
+[![Lint](https://img.shields.io/github/check-runs/diagmatrix/gateway_plaza/main?nameFilter=Lint&label=Lint)](https://github.com/diagmatrix/gateway_plaza/actions/workflows/ci.yml?query=branch%3Amain)
+[![Typecheck](https://img.shields.io/github/check-runs/diagmatrix/gateway_plaza/main?nameFilter=Typecheck&label=Typecheck)](https://github.com/diagmatrix/gateway_plaza/actions/workflows/ci.yml?query=branch%3Amain)
+[![Unit tests](https://img.shields.io/github/check-runs/diagmatrix/gateway_plaza/main?nameFilter=Unit%20tests&label=Unit%20tests)](https://github.com/diagmatrix/gateway_plaza/actions/workflows/ci.yml?query=branch%3Amain)
+[![E2E tests](https://img.shields.io/github/check-runs/diagmatrix/gateway_plaza/main?nameFilter=E2E%20tests&label=E2E%20tests)](https://github.com/diagmatrix/gateway_plaza/actions/workflows/ci.yml?query=branch%3Amain)
+
 MTG Commander games logger and analyser
 
 ## Development

@@ -26,6 +26,7 @@ drizzle-kit. Better Auth (Google + magic link), Resend for email. Tailwind CSS v
 Base UI headless primitives for the Ravnica design system ([Design system](docs/spec/design-system.md)), components in
 `components/ui`. Recharts, Zod (one schema shared by form and server action), Cloudflare
 Turnstile + Upstash rate limiting, Vercel Cron. Vitest for logic, Playwright for key flows.
+ESLint and Prettier (not for Markdown).
 Node 26 and pnpm (pinned in `package.json`, run through Corepack).
 
 Check the spec before adding a library that overlaps one of these.
@@ -37,7 +38,7 @@ than calling tools directly, so you run what CI runs.
 
 | Recipe | Use |
 |---|---|
-| `just setup` | Install dependencies and the third-party agent skills |
+| `just setup` | Install dependencies, the third-party agent skills and the E2E browser |
 | `just dev` | Dev server |
 | `just format` / `just format-check` | Format / check formatting |
 | `just lint`, `just typecheck` | Lint and type-check |
@@ -46,6 +47,7 @@ than calling tools directly, so you run what CI runs.
 | `just notices` | Regenerate `THIRD_PARTY_NOTICES` after a dependency change (`just notices-check` checks it) |
 | `just dco-check` | Fail on a commit without a sign-off |
 | `just ci` | Everything CI runs, in order. Run it before you call a change done. |
+| `just db-generate` | Generate a migration from the schema |
 | `just db-migrate` | Apply migrations |
 | `just symbols-sync`, `just cards-sync` | Pull mana symbols and card data from Scryfall |
 
@@ -56,6 +58,9 @@ yet" has no tool behind it yet; that's expected, not a failure. A new task gets 
 ## Repo layout
 
 ```text
+app/         Next.js App Router pages and route handlers
+db/          Drizzle client, schema and migrations (`migrations/`)
+e2e/         Playwright specs (`*.spec.ts`); Vitest tests (`*.test.ts`) sit next to the code
 docs/        SPEC.md (the spec's index), BACKLOG.md, data-model.dbml, deployment.md
   spec/        one file per theme or feature of the spec
   decisions/   one file per design decision, named by number (0084-….md)
@@ -66,8 +71,8 @@ justfile     every task
 skills-lock.json   third-party agent skills, pinned (installed by `just setup`)
 ```
 
-The app itself (Next.js `app/`, `components/ui`, `public/symbols/`, database schema) lands
-in the Foundation milestone. Follow the paths the spec gives when you create them.
+The rest of the app (`components/ui`, `public/symbols/`, the full database schema) lands in
+the Foundation milestone. Follow the paths the spec gives when you create them.
 
 ## Rules
 

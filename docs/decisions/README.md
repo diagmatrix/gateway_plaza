@@ -95,6 +95,7 @@ Part of the [Gateway Plaza spec](../SPEC.md). Every design decision has its own 
 | [84](0084-deployment-and-migrations.md) | Deployment and migrations | Accepted | [Tech stack](../spec/tech-stack.md) |
 | [85](0085-spec-layout.md) | Spec layout | Accepted | [Spec layout](../SPEC.md) |
 | [86](0086-code-comments.md) | Code comments | Accepted | [Tech stack](../spec/tech-stack.md) |
+| [87](0087-lint-and-format.md) | Lint and format tools | Accepted | [Tech stack](../spec/tech-stack.md) |
 
 ## Open questions
 

@@ -75,9 +75,9 @@ are removed (Vercel's retention, six months by default), not when the Git branch
 **Previews may run as the owner role** (decision #84). The injected URLs are most likely the
 owner role's, and they reach the preview's running code. That's accepted for previews only,
 since each one has a throwaway branch. The preview build migrates its own branch with
-`DATABASE_URL_UNPOOLED` before `next build` (wired up in US-04). Code must not depend on
-owner rights: the two-role grants are tested in CI against real Postgres (US-05), not in
-previews.
+`DATABASE_URL_UNPOOLED` before `next build`, in the `vercel-build` script, which Vercel runs
+instead of `build`. The same script skips migrations for production. Code must not depend on
+owner rights: the two-role grants are tested in CI against real Postgres, not in previews.
 
 Preview branches start as a copy of the production branch, data included. Keep Vercel
 Deployment Protection on for previews so only the team can open them.
@@ -86,6 +86,9 @@ Deployment Protection on for previews so only the team can open them.
 
 `.env.example` lists every variable from [Tech stack](spec/tech-stack.md). Each environment gets its **own** value; never
 reuse a production secret in a preview or locally.
+
+Never put a production URL in a local `.env` or `.env.local`: `just db-migrate` reads both
+(`.env.local` wins) and would migrate production.
 
 | Variable | Production (Vercel) | Preview (Vercel) | `database-production` GitHub environment | Local `.env.local` |
 |---|---|---|---|---|
@@ -124,14 +127,29 @@ Done by a maintainer with access to the accounts. Tick each item when it's done.
 - [ ] Storage → add Neon from the Marketplace and connect it to the project, with
       **Create database branch for deployment** on for **Preview** only. Leave Production
       unchecked for branching: production uses the default branch.
+- [ ] Check that branching is really on before the first PR: the integration also sets
+      project-wide Preview variables, and without a branch of its own a preview build would
+      migrate whatever database those point at.
 - [ ] Note which role the injected preview connection strings use (Neon console → Roles).
       The owner role is fine there (decision #84).
-- [ ] Create the **app** role on the production branch. Its grants (DML only,
-      `ALTER DEFAULT PRIVILEGES`, no `UPDATE` on `guest_claim_votes`) come with the first
-      migration in US-04.
+- [ ] Create the **app** role on the production branch **with SQL** (below), not in the Neon
+      console. Its grants (DML only, through `ALTER DEFAULT PRIVILEGES`) come with the first
+      migration; US-05 removes `UPDATE` on `guest_claim_votes`.
 - [ ] Make sure production `DATABASE_URL` on Vercel is the **app** role's pooled URL. If the
       integration manages that variable with the owner role, don't ship US-04 until it's
       fixed: the exception in decision #84 covers previews only.
+
+Neon adds every role made in its console to `neon_superuser`, which can read and write all
+data and create roles and databases whatever we grant. The first migration refuses such an
+`app` role. To replace one, delete it in the console (Branches → `main` → Roles), then run
+this in the SQL Editor as the owner role, with a generated password:
+
+```sql
+CREATE ROLE app LOGIN PASSWORD '<generated password>';
+```
+
+Then update production `DATABASE_URL` on Vercel with the new password. Preview branches copy
+their roles from `main`, so do this before the first preview.
 
 **GitHub**
 
@@ -143,7 +161,8 @@ Done by a maintainer with access to the accounts. Tick each item when it's done.
 
 **Check it works** (once US-04 lands the app)
 
-- [ ] A PR gets a preview URL and its own Neon branch.
+- [ ] A PR gets a preview URL and its own Neon branch, and the build log shows its migrations.
+      `/api/health` on the preview answers `{"status":"ok"}`.
 - [ ] A merge to `main` builds, waits on Deployment Checks, runs `Migrate database`, then
-      goes live.
+      goes live. `/api/health` on production answers `{"status":"ok"}`.
 - [ ] A merge whose CI fails is never promoted.

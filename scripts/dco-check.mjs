@@ -53,7 +53,9 @@ if (import.meta.main) {
     const unsigned = findUnsigned(commits);
 
     if (unsigned.length > 0) {
-        console.error(`DCO check failed: ${unsigned.length} commit(s) have no Signed-off-by line:\n`);
+        console.error(
+            `DCO check failed: ${unsigned.length} commit(s) have no Signed-off-by line:\n`,
+        );
         for (const { sha, subject } of unsigned) console.error(`  ${sha.slice(0, 12)} ${subject}`);
         console.error(
             "\nSign them off with `git rebase --signoff origin/main` and force-push " +

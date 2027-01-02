@@ -1,6 +1,6 @@
 # Tech stack
 
-Part of the [Gateway Plaza spec](../SPEC.md). Decisions: [#81](../decisions/0081-database-roles.md), [#84](../decisions/0084-deployment-and-migrations.md), [#86](../decisions/0086-code-comments.md).
+Part of the [Gateway Plaza spec](../SPEC.md). Decisions: [#81](../decisions/0081-database-roles.md), [#84](../decisions/0084-deployment-and-migrations.md), [#86](../decisions/0086-code-comments.md), [#87](../decisions/0087-lint-and-format.md).
 
 | Concern | Choice |
 |---|---|
@@ -17,6 +17,7 @@ Part of the [Gateway Plaza spec](../SPEC.md). Decisions: [#81](../decisions/0081
 | Anti-spam | Cloudflare Turnstile + Upstash rate limiting |
 | Validation | Zod (shared between forms and server actions) |
 | Tests | Vitest (logic, stats), Playwright (key flows) |
+| Lint and format | ESLint (Next.js config), Prettier |
 
 **Database roles:** two Postgres roles on Neon (decision [#81](../decisions/0081-database-roles.md)). An **owner** role owns the schema and is used only by drizzle-kit migrations (`DATABASE_MIGRATION_URL`). An **app** role is used by the running app, cron jobs included (`DATABASE_URL`): it has `SELECT`, `INSERT`, `UPDATE` and `DELETE` on the tables and no DDL rights, and no `UPDATE` on `guest_claim_votes`, so votes are immutable without a trigger. `ALTER DEFAULT PRIVILEGES` on the owner role grants the app role access to tables created by later migrations, and migrations that need a narrower grant set it explicitly.
 

@@ -86,7 +86,9 @@ export function toIssueMarkdown(text, decisions) {
         if (code) return code;
         if (target) return `](${absoluteUrl(target)})`;
         if (word) {
-            return word + numbers.replace(/#(\d+)/g, (_, number) => decisionLink(number, decisions));
+            return (
+                word + numbers.replace(/#(\d+)/g, (_, number) => decisionLink(number, decisions))
+            );
         }
         return "#<!-- -->";
     });
