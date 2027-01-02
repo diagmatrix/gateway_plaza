@@ -22,6 +22,7 @@
     "notices": "node scripts/notices.mjs",
     "notices:check": "node scripts/notices.mjs --check",
     "dco-check": "node scripts/dco-check.mjs",
+    "backlog:issues": "node scripts/backlog-issues.mjs",
     "db:migrate": "node scripts/not-set-up.mjs db:migrate",
     "symbols:sync": "node scripts/not-set-up.mjs symbols:sync",
     "cards:sync": "node scripts/not-set-up.mjs cards:sync",
