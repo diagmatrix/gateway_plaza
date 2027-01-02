@@ -23,9 +23,7 @@ export function flattenPnpmLicences(grouped) {
             });
         }
     }
-    return dependencies.sort(
-        (a, b) => compare(a.name, b.name) || compare(a.version, b.version),
-    );
+    return dependencies.sort((a, b) => compare(a.name, b.name) || compare(a.version, b.version));
 }
 
 // Not localeCompare so the output doesn't depend on the machine's locale.
@@ -36,7 +34,9 @@ function compare(a, b) {
 const maxBuffer = 64 * 1024 * 1024;
 
 function runPnpm(args) {
-    const execPath = /pnpm/i.test(process.env.npm_execpath ?? "") ? process.env.npm_execpath : undefined;
+    const execPath = /pnpm/i.test(process.env.npm_execpath ?? "")
+        ? process.env.npm_execpath
+        : undefined;
     const options = { encoding: "utf8", maxBuffer };
     let result;
     if (execPath && /\.[cm]?js$/.test(execPath)) {

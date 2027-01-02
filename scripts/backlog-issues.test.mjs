@@ -49,9 +49,7 @@ describe("parseBacklog", () => {
             ["L-01", "Later"],
         ]);
         expect(stories[0].story).toBe("As a maintainer, I want a repo.");
-        expect(stories[0].criteria).toBe(
-            "- AC1: Public.\n- AC2a: Listed:\n\n| A | B |\n|---|---|",
-        );
+        expect(stories[0].criteria).toBe("- AC1: Public.\n- AC2a: Listed:\n\n| A | B |\n|---|---|");
     });
 });
 
@@ -87,9 +85,9 @@ describe("toIssueMarkdown", () => {
     });
 
     it("makes relative and same-page links absolute", () => {
-        expect(toIssueMarkdown("[a](spec/a.md#1-b) [c](#5-gaps) [d](https://d.test)", decisions)).toBe(
-            `[a](${docs}/spec/a.md#1-b) [c](${docs}/BACKLOG.md#5-gaps) [d](https://d.test)`,
-        );
+        expect(
+            toIssueMarkdown("[a](spec/a.md#1-b) [c](#5-gaps) [d](https://d.test)", decisions),
+        ).toBe(`[a](${docs}/spec/a.md#1-b) [c](${docs}/BACKLOG.md#5-gaps) [d](https://d.test)`);
     });
 
     it("rejects a decision that doesn't exist", () => {

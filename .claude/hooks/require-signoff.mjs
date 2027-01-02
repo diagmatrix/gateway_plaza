@@ -8,14 +8,10 @@ const gitCommit = /\bgit(?:\s+(?:-[cC]\s+\S+|--?[\w-]+(?:=\S+)?))*\s+commit\b/;
 // `-s` alone or in a cluster such as `-sm`, or `--signoff` (not `--no-signoff`).
 const signoffFlag = /(?:^|\s)(?:--signoff|-[a-zA-Z]*s[a-zA-Z]*)(?=\s|$)/;
 
-if (
-    gitCommit.test(command) &&
-    !signoffFlag.test(command) &&
-    !command.includes("Signed-off-by:")
-) {
+if (gitCommit.test(command) && !signoffFlag.test(command) && !command.includes("Signed-off-by:")) {
     process.stderr.write(
         "Commit refused: every commit needs a DCO sign-off. Run it again with `git commit -s` " +
-            "(see CONTRIBUTING.md, \"Sign your commits\").",
+            '(see CONTRIBUTING.md, "Sign your commits").',
     );
     process.exit(2);
 }

@@ -1,1 +1,5 @@
 engineStrict: true
+# pnpm fails the install on a build script nobody has decided on. esbuild's only checks its
+# binary, which comes from an optional dependency.
+allowBuilds:
+  esbuild: false
